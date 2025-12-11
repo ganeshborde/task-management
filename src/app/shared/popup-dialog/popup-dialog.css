@@ -1,0 +1,45 @@
+/* Dialog container */
+::ng-deep .mat-dialog-container {
+  border-radius: 12px; /* rounded corners */
+  padding: 24px 20px;
+  background: linear-gradient(135deg, #ffffff, #f3f6fd);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  min-width: 300px;
+  max-width: 450px;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Title styling */
+.dialog-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* Content styling */
+.dialog-content p {
+  font-size: 1rem;
+  color: #34495e;
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Actions styling */
+.dialog-actions {
+  margin-top: 20px;
+  justify-content: center; /* center the button */
+}
+
+/* Button hover effect */
+.dialog-actions button {
+  min-width: 100px;
+  transition: all 0.3s ease;
+}
+
+.dialog-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

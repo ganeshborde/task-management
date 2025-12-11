@@ -1,1 +1,82 @@
 /* You can add global styles to this file, and also import other style files */
+/* ====== GLOBAL MATERIAL STYLE ====== */
+
+/* Container */
+.material-container {
+  max-width: 450px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+/* Input wrapper */
+.material-input-group {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+/* Inputs & Selects */
+.material-input,
+.material-select {
+  width: 100%;
+  padding: 12px 12px 12px 0;
+  border: none;
+  border-bottom: 2px solid #c5c5c5;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s ease-in-out;
+}
+
+.material-input:focus,
+.material-select:focus {
+  border-bottom: 2px solid #3f51b5;
+}
+
+/* Floating Label */
+.material-label {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  color: #777;
+  pointer-events: none;
+  transition: 0.2s ease;
+}
+
+.material-input:focus + .material-label,
+.material-input:not(:placeholder-shown) + .material-label,
+.material-select:focus + .material-label,
+.material-select:not([value=""]) + .material-label {
+  top: -8px;
+  font-size: 13px;
+  color: #3f51b5;
+}
+
+/* Button */
+.material-btn {
+  background: #3f51b5;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  transition: background 0.2s;
+}
+
+.material-btn:hover {
+  background: #303f9f;
+}
+
+/* Error text */
+.material-error {
+  color: #d50000;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

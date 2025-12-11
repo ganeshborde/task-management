@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "title": "Learn Angular",
+    "description": "Watch tutorials, practice components, understand routing.",
+    "completed": false,
+    "priority": "High"
+  },
+  {
+    "id": 2,
+    "title": "Practice Signals",
+    "description": "Implement counters and reactive data structures.",
+    "completed": true,
+    "priority": "Medium"
+  },
+  {
+    "id": 3,
+    "title": "Build Task Manager",
+    "description": "Create UI for CRUD operations with routing.",
+    "completed": false,
+    "priority": "High"
+  },
+  {
+    "id": 4,
+    "title": "Write Documentation",
+    "description": "Prepare README and developer documentation.",
+    "completed": false,
+    "priority": "Low"
+  },
+  {
+    "id": 5,
+    "title": "Do Testing",
+    "description": "Perform manual and automated test cases.",
+    "completed": false,
+    "priority": "Medium"
+  }
+]

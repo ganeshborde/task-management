@@ -1,0 +1,7 @@
+`
+<h3>Child Component</h3>
+<p>Received from parent: {{ item }}</p>
+<p>Received from parent: {{ childTitle }}</p>
+
+<button (click)="sendMessage()">Click Me</button>
+<app-grand-child [grandMessage]="messageToGrandChild"  (grandChildEvent)="receiveFromGrandChild($event)"></app-grand-child>

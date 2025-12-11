@@ -1,0 +1,11 @@
+.layout {
+  height: 100vh;
+}
+
+mat-sidenav {
+  width: 230px;
+}
+
+.content {
+  padding: 20px;
+}

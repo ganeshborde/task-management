@@ -1,0 +1,20 @@
+<h2>Task Details</h2>
+
+<div *ngIf="task; else noTask" class="details-box">
+  <p><strong>ID:</strong> {{ task.id }}</p>
+  <p><strong>Title:</strong> {{ task.title }}</p>
+  <p><strong>Description:</strong> {{ task.description }}</p>
+  <p><strong>Priority:</strong> {{ task.priority }}</p>
+  <p>
+    <strong>Completed:</strong> 
+    <span [ngClass]="task.completed ? 'status-completed' : 'status-pending'">
+      {{ task.completed ? 'Yes' : 'No' }}
+    </span>
+  </p>
+
+  <button routerLink="/" class="back-btn">Back to Task List</button>
+</div>
+
+<ng-template #noTask>
+  <p>Task not found.</p>
+</ng-template>

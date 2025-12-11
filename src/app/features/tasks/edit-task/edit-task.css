@@ -1,0 +1,90 @@
+/* Edit Task Form Styles */
+.edit-task-container {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 25px 30px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edit-task-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.edit-task-container label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  color: #1976d2;
+  font-size: 14px;
+}
+
+.edit-task-container input[type="text"],
+.edit-task-container textarea,
+.edit-task-container select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edit-task-container input[type="text"]:focus,
+.edit-task-container textarea:focus,
+.edit-task-container select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 6px rgba(25, 118, 210, 0.3);
+  outline: none;
+}
+
+.edit-task-container input[type="checkbox"] {
+  transform: scale(1.2);
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.edit-task-container button {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.edit-task-container .btn-primary {
+  background-color: #1976d2;
+  color: #fff;
+}
+
+.edit-task-container .btn-primary:hover {
+  background-color: #1565c0;
+  transform: translateY(-1px);
+}
+
+.edit-task-container .btn-secondary {
+  background-color: #9e9e9e;
+  color: #fff;
+}
+
+.edit-task-container .btn-secondary:hover {
+  background-color: #757575;
+  transform: translateY(-1px);
+}
+
+/* Not found template */
+.edit-task-container p {
+  color: #e53935;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 20px;
+}

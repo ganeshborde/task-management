@@ -1,0 +1,65 @@
+/* Login Page Styles */
+.login-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px 25px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+.login-container h2 {
+  color: #1976d2;
+  margin-bottom: 25px;
+}
+
+.login-container label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  text-align: left;
+  color: #1976d2;
+  font-size: 14px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-container input:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 6px rgba(25,118,210,0.3);
+  outline: none;
+}
+
+.login-container .btn-primary {
+  width: 100%;
+  padding: 10px 0;
+  border-radius: 6px;
+  background-color: #1976d2;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.login-container .btn-primary:hover {
+  background-color: #1565c0;
+  transform: translateY(-1px);
+}
+
+.error-msg {
+  color: #e53935;
+  margin-top: 15px;
+  font-weight: 600;
+}
