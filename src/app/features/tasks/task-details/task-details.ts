@@ -6,20 +6,31 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-task-details',
-  imports: [SHARED_IMPORTS,CommonModule],
+  imports: [SHARED_IMPORTS, CommonModule],
   templateUrl: './task-details.html',
-  styleUrl: './task-details.css',
+  styleUrls: ['./task-details.css'],
 })
 export class TaskDetails {
-   
-   private route = inject(ActivatedRoute);
+
+  private route = inject(ActivatedRoute);
   private taskService = inject(TaskService);
 
-  task: Task| undefined;
-  Id!: number;
+  task: Task | undefined;
+  id!: number;
 
   ngOnInit(): void {
-    this.Id = Number(this.route.snapshot.paramMap.get('id'));
-        this.task = this.taskService.getTaskById(this.Id);
+    const paramId = this.route.snapshot.paramMap.get('id');
+    if (!paramId) return;
+
+    // Convert route string to number
+    this.id = Number(paramId);
+
+    // Load task by numeric ID
+    this.taskService.getTaskById(this.id).subscribe({
+      next: (res: Task) => {
+        this.task = res;
+      },
+      error: (err) => console.error('Failed to load task', err)
+    });
   }
 }

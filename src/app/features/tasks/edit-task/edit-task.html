@@ -1,12 +1,5 @@
-
-<div *ngIf="task" class="edit-task-container">
-  <!-- form fields here -->
-
-
-
-<h2>Edit Task</h2>
-
-<div *ngIf="task; else notfound">
+<div *ngIf="task; else notfound" class="edit-task-container">
+  <h2>Edit Task</h2>
 
   <label>Title:</label>
   <input type="text" [(ngModel)]="task.title" />
@@ -16,20 +9,26 @@
 
   <label>Priority:</label>
   <select [(ngModel)]="task.priority">
-    <option *ngFor="let p of priorities">{{ p }}</option>
+    <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
   </select>
 
-  <label>Completed:</label>
-  <input type="checkbox" [(ngModel)]="task.completed" />
+  <label>Status:</label>
+  <select [(ngModel)]="task.status">
+    <option value="Not Started">Not Started</option>
+    <option value="Completed">Completed</option>
+  </select>
+
+  <label>Tags (comma separated):</label>
+  <input type="text" 
+         [ngModel]="task.tags?.join(', ')" 
+         (ngModelChange)="updateTags($event)" />
 
   <br /><br />
 
   <button class="btn btn-primary" (click)="saveTask()">Save Changes</button>
-  <button class="btn btn-secondary" routerLink="/tasks/{{task.id}}">Cancel</button>
-
+  <button class="btn btn-secondary" [routerLink]="['/tasks', task.id]">Cancel</button>
 </div>
 
 <ng-template #notfound>
   <p>Task not found.</p>
 </ng-template>
-</div>

@@ -1,0 +1,74 @@
+<h2>Create New User</h2>
+
+<!-- FORM CONTENT -->
+<ng-container *ngIf="!loading; else loadingTpl">
+
+  <div class="form-card" [formGroup]="userForm">
+
+    <!-- NAME -->
+    <label>Name</label>
+    <input type="text" formControlName="name" class="form-control">
+    <div class="error" *ngIf="userForm.get('name')?.touched && userForm.get('name')?.invalid">
+      <small *ngIf="userForm.get('name')?.errors?.['required']">
+        Name is required.
+      </small>
+      <small *ngIf="userForm.get('name')?.errors?.['maxlength']">
+        Name cannot exceed 20 characters.
+      </small>
+    </div>
+
+    <!-- EMAIL -->
+    <label>Email</label>
+    <input type="email" formControlName="email" class="form-control">
+    <div class="error" *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid">
+      <small *ngIf="userForm.get('email')?.errors?.['required']">
+        Email is required.
+      </small>
+      <small *ngIf="userForm.get('email')?.errors?.['email']">
+        Enter a valid email address.
+      </small>
+    </div>
+
+    <!-- PASSWORD -->
+    <label>Password</label>
+    <input type="password" formControlName="password" class="form-control">
+    <div class="error" *ngIf="userForm.get('password')?.touched && userForm.get('password')?.invalid">
+      <small *ngIf="userForm.get('password')?.errors?.['required']">
+        Password is required.
+      </small>
+      <small *ngIf="userForm.get('password')?.errors?.['minlength']">
+        Password must be at least 6 characters.
+      </small>
+      <small *ngIf="userForm.get('password')?.errors?.['maxlength']">
+        Password cannot exceed 20 characters.
+      </small>
+    </div>
+
+    <!-- ROLES DROPDOWN -->
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Assign Roles</mat-label>
+      <mat-select formControlName="roles" multiple>
+        <mat-option *ngFor="let r of roles" [value]="r.id">
+          {{ r.name }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="userForm.get('roles')?.hasError('required')">
+        Select at least one role.
+      </mat-error>
+    </mat-form-field>
+
+    <button (click)="saveUser()" class="btn btn-success mt-3">
+      Save User
+    </button>
+  <button (click)="goBack()" class="btn-add">Back to Tasks</button>
+    
+  </div>
+
+</ng-container>
+
+<!-- LOADING TEMPLATE -->
+<ng-template #loadingTpl>
+  <div>
+    Loading roles...
+  </div>
+</ng-template>

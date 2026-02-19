@@ -1,0 +1,63 @@
+<h2>Users Dashboard</h2>
+
+<div *ngIf="loading">Loading users...</div>
+
+<table class="table" *ngIf="!loading">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Roles</th>
+      <th>Action</th>
+      <th>Extra</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let u of users">
+
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+
+      <td>
+        <span *ngFor="let r of u.roles">
+          {{ r.name }}
+        </span>
+      </td>
+
+      <td>
+        <button (click)="viewTasks(u.id)" class="btn btn-primary">
+          View Tasks
+        </button>
+      </td>
+
+      <!-- Extra Options Based on Roles -->
+      <td>
+        <!-- If ADMIN: show Create User button -->
+        <button
+          *ngIf="hasRole(u, 'ADMIN')"
+          class="btn btn-success"
+          (click)="goToAddUser()"
+        >
+          + Add User
+        </button>
+
+        <!-- If TEACHER: show Create Task button -->
+        <button
+          *ngIf="hasRole(u, 'TEACHER')"
+          class="btn btn-warning ms-2"
+          (click)="goToAddTask()"
+        >
+          + Add Task
+        </button>
+      </td>
+
+    </tr>
+  </tbody>
+</table>
+
+<nav>
+  
+  <a routerLink="/user/settings">User Settings</a>
+</nav>
+<router-outlet></router-outlet>

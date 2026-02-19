@@ -1,0 +1,70 @@
+<div class="add-task-container">
+
+  <!-- TITLE -->
+  <label for="taskTitle">Task Title</label>
+  <input
+    id="taskTitle"
+    type="text"
+    [(ngModel)]="newTaskTitle"
+    placeholder="Enter task title"
+    class="input-field"
+  />
+
+  <!-- DESCRIPTION -->
+  <label for="taskDescription">Task Description</label>
+  <textarea
+    id="taskDescription"
+    [(ngModel)]="newTaskDescription"
+    placeholder="Enter task description"
+    rows="3"
+    class="textarea-field"
+  ></textarea>
+
+  <!-- PRIORITY -->
+  <label for="taskPriority">Priority</label>
+  <select
+    id="taskPriority"
+    [(ngModel)]="newTaskPriority"
+    class="select-field"
+  >
+    <option value="">Select Priority</option>
+    <option *ngFor="let p of priorities" [value]="p">
+      {{ p }}
+    </option>
+  </select>
+
+  <!-- STATUS -->
+  <label for="taskPriority">Status</label>
+  <select
+    id="taskPriority"
+    [(ngModel)]="newStatus"
+    class="select-field"
+  >
+    <option value="">Select Stauts</option>
+    <option *ngFor="let p of status" [value]="p">
+      {{ p }}
+    </option>
+  </select>
+  <!-- DUE DATE -->
+  <label for="taskDueDate">Due Date</label>
+  <input
+    id="taskDueDate"
+    type="date"
+    [(ngModel)]="newTaskDueDate"
+    class="input-field"
+  />
+
+  <!-- TAGS -->
+  <label for="taskTags">Tags</label>
+  <input
+    id="taskTags"
+    type="text"
+    [(ngModel)]="newTaskTags"
+    placeholder="Comma separated tags"
+    class="input-field"
+  />
+
+  <!-- ACTION -->
+  <button class="btn-add"class="btn-add" (click)="addTask()">Add Task</button><br>
+  <button (click)="goBack()" class="btn-add">Back to Users</button>
+</div>

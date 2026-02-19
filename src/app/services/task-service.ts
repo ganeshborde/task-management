@@ -1,96 +1,86 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { API_ENDPOINTS } from '../config/api-config';
 
 export interface Task {
-  id: number;
+  id?: number;
   title: string;
-  description: string;
-  completed: boolean;
-  priority: 'Low' | 'Medium' | 'High';
+  description?: string;
+  dueDate?: string;
+  priority?: 'Low' | 'Medium' | 'High';
+  status?: string;
+  tags?: string[];
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
 
-  private tasks: Task[] = [
-    {
-      id: 1,
-      title: 'Learn Angular',
-      description: 'Watch tutorials, practice components, understand routing.',
-      completed: false,
-      priority: 'High'
-    },
-    {
-      id: 2,
-      title: 'Practice Signals',
-      description: 'Implement counters and reactive data structures.',
-      completed: true,
-      priority: 'Medium'
-    },
-    {
-      id: 3,
-      title: 'Build Task Manager',
-      description: 'Create UI for CRUD operations with routing.',
-      completed: false,
-      priority: 'High'
-    },
-    {
-      id: 4,
-      title: 'Write Documentation',
-      description: 'Prepare README and developer documentation.',
-      completed: false,
-      priority: 'Low'
-    },
-    {
-      id: 5,
-      title: 'Do Testing',
-      description: 'Perform manual and automated test cases.',
-      completed: false,
-      priority: 'Medium'
-    }
-  ];
+  private apiUrl = API_ENDPOINTS.TASKS;
 
-  getAllTasks(): Task[] {
-    return this.tasks;
+  constructor(private http: HttpClient) {}
+
+  // ---------------------------------------------------
+  // Get all tasks
+  // ---------------------------------------------------
+  getAllTasks(): Observable<Task[]> {
+    return this.http.get<Task[]>(this.apiUrl);
   }
 
-  getTaskById(id: number): Task | undefined {
-    return this.tasks.find(t => t.id === id);
+  // ---------------------------------------------------
+  // Get a single task by ID
+  // ---------------------------------------------------
+  getTaskById(id: number): Observable<Task> {
+    return this.http.get<Task>(`${this.apiUrl}/${id}`);
   }
 
-  // -----------------------------------------------------------
-  // ✅ NEW: Add Task Logic (only this part is added)
-  // -----------------------------------------------------------
-  addTask(title: string, description: string, priority: 'Low' | 'Medium' | 'High', completed: boolean = false) {
-  const newTask: Task = {
-    id: this.tasks.length + 1,
-    title,
-    description,
-    priority,
-    completed
+  // ---------------------------------------------------
+  // Create a new task
+  // ---------------------------------------------------
+ createTask(task: Partial<Task>): Observable<Task> {
+  const now = new Date().toISOString(); // ISO string
+
+  const payload: Partial<Task> = {
+    title: task.title || 'Untitled Task', // must exist
+    description: task.description,
+    priority: task.priority || 'Low',
+    status: task.status || 'Not Started',
+    dueDate: task.dueDate ? new Date(task.dueDate).toISOString() : undefined,
+    tags: task.tags || [],
+    createdAt: now,
+    updatedAt: now
   };
 
-  this.tasks.push(newTask);
+  return this.http.post<Task>(this.apiUrl, payload);
 }
 
 
-  updateTask(updatedTask: Task): void {
-    const index = this.tasks.findIndex(t => t.id === updatedTask.id);
-    if (index !== -1) {
-      this.tasks[index] = updatedTask;
-    }
+  // ---------------------------------------------------
+  // Update an existing task
+  // ---------------------------------------------------
+  updateTask(id: number, task: Partial<Task>): Observable<Task> {
+    const payload: Partial<Task> = {
+      ...task,
+      title: task.title || 'Untitled Task'
+    };
+
+    return this.http.put<Task>(`${this.apiUrl}/${id}`, payload);
   }
 
-
-  toggleTaskStatus(taskId: number) {
-    const task = this.tasks.find(t => t.id === taskId);
-    if (task) {
-      task.completed = !task.completed;
-    }
+  // ---------------------------------------------------
+  // Delete a task
+  // ---------------------------------------------------
+  deleteTask(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
-  deleteTask(taskId: number): void {
-  this.tasks = this.tasks.filter(task => task.id !== taskId);
-}
-
-
+   // ============================================
+  // NEW METHOD: Get tasks by User ID
+  // Maps to:  GET /api/tasks/user/{userId}
+  // ============================================
+  getTasksByUserId(userId: number): Observable<Task[]> {
+    return this.http.get<Task[]>(`${this.apiUrl}/user/${userId}`);
+  }
 }

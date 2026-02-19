@@ -1,0 +1,100 @@
+/* Form Card Container */
+.form-card {
+  background-color: #ffffff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 30px auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Form Headings */
+.form-card h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 600;
+}
+
+/* Labels */
+.form-card label {
+  font-weight: 500;
+  color: #555;
+  margin-top: 15px;
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+/* Inputs */
+.form-card input.form-control, 
+.form-card mat-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-card input.form-control:focus, 
+.form-card mat-select.mat-focused {
+  border-color: #4caf50;
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+}
+
+/* Error Messages */
+.error small {
+  color: #e53935;
+  font-size: 12px;
+  display: block;
+  margin-top: 3px;
+}
+
+/* Material Select Styling */
+.full-width {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* Save Button */
+.btn-success {
+  background-color: #4caf50;
+  border: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.btn-success:hover {
+  background-color: #43a047;
+  transform: translateY(-2px);
+}
+
+/* Loading Message */
+[ng-reflect-ng-if="loading"] {
+  text-align: center;
+  font-size: 16px;
+  color: #777;
+  margin-top: 20px;
+}
+
+/* Optional: Responsive */
+@media (max-width: 600px) {
+  .form-card {
+    padding: 20px 15px;
+  }
+}

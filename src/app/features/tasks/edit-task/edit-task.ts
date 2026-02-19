@@ -7,32 +7,44 @@ import { SHARED_IMPORTS } from '../../../shared/shared-imports';
   selector: 'app-edit-task',
   imports: [SHARED_IMPORTS],
   templateUrl: './edit-task.html',
-  styleUrl: './edit-task.css',
+  styleUrls: ['./edit-task.css'],
 })
 export class EditTask {
-     
+
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private taskService = inject(TaskService);
 
-  task: Task | undefined;
+  task: Task = { title: '', status: 'Not Started' };
 
   priorities = ['Low', 'Medium', 'High'];
 
   ngOnInit() {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.task = this.taskService.getTaskById(id);
+    const idParam = this.route.snapshot.paramMap.get('id');
+    if (!idParam) return;
 
-    // Defensive copy so UI does not modify original until saved
-    if (this.task) {
-      this.task = { ...this.task };
-    }
+    const id = Number(idParam);          // ***** FIX: convert string → number
+
+    this.taskService.getTaskById(id).subscribe({
+      next: (res: Task) => {
+        this.task = res;
+      },
+      error: () => console.error('Failed to load task'),
+    });
   }
 
   saveTask() {
-    if (!this.task) return;
+    if (!this.task.id) return;
 
-    this.taskService.updateTask(this.task);
-    this.router.navigate(['/tasks', this.task.id]);
+    this.taskService.updateTask(Number(this.task.id), this.task).subscribe({
+      next: () => this.router.navigate(['/tasks', this.task.id]),
+      error: () => console.error('Failed to update task'),
+    });
+  }
+
+  updateTags(tagsString: string) {
+    this.task.tags = tagsString
+      ? tagsString.split(',').map(t => t.trim())
+      : [];
   }
 }

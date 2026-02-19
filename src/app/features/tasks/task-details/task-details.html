@@ -5,11 +5,10 @@
   <p><strong>Title:</strong> {{ task.title }}</p>
   <p><strong>Description:</strong> {{ task.description }}</p>
   <p><strong>Priority:</strong> {{ task.priority }}</p>
+  <p><strong>Status:</strong> {{ task.status }}</p>
   <p>
-    <strong>Completed:</strong> 
-    <span [ngClass]="task.completed ? 'status-completed' : 'status-pending'">
-      {{ task.completed ? 'Yes' : 'No' }}
-    </span>
+    <strong>Tags:</strong>
+    {{ task.tags ? task.tags.join(', ') : 'None' }}
   </p>
 
   <button routerLink="/" class="back-btn">Back to Task List</button>

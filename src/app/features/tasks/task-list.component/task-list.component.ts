@@ -1,136 +1,107 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { SHARED_IMPORTS } from '../../../shared/shared-imports';
-import { HttpClient } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
-import { MatDialog } from '@angular/material/dialog';
-import { ApiService } from '../../../services/api-service';
+import { Task, TaskService } from '../../../services/task-service';
 import { PopupService } from '../../../services/popup-service';
-import { PopupDialogComponent } from '../../../shared/popup-dialog/popup-dialog';
 import { Router } from '@angular/router';
-import { TaskService, Task } from '../../../services/task-service';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+
+const TASK_STATUSES = {
+  COMPLETED: 'Completed',
+  NOT_STARTED: 'Not Started'
+} as const;
+
+type TaskStatus = typeof TASK_STATUSES[keyof typeof TASK_STATUSES];
+type TaskPriority = 'Low' | 'Medium' | 'High';
 
 @Component({
-  selector: 'app-task-list.component',
+  selector: 'app-task-list',
   standalone: true,
   imports: [SHARED_IMPORTS],
-  providers: [DatePipe],
   templateUrl: './task-list.component.html',
-  styleUrls: ['./task-list.component.css']
+  styleUrls: ['./task-list.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class TaskListComponent {
+export class TaskListComponent implements OnInit, OnDestroy {
+  appTitle = 'My Task Manager App';
+  tasks: Task[] = [];
+  priorities: TaskPriority[] = ['Low', 'Medium', 'High'];
 
-  private http = inject(HttpClient);
-  datePipe = inject(DatePipe);
-  private router = inject(Router);
+  searchText = '';
+  filterPriority: TaskPriority | '' = '';
+  filterStatus: TaskStatus | '' = '';
+
+  private destroy$ = new Subject<void>();
 
   constructor(
-    private apiservice: ApiService,
-    private dialog: MatDialog,
+    private taskService: TaskService,
     private popup: PopupService,
-    private taskService: TaskService
+    private router: Router
   ) {}
 
-  appTitle: string = 'My Task Manager App';
-
-  tasks: Task[] = [];   
-
-priorities = ['Low', 'Medium', 'High'];
-  newTaskTitle = '';
-  newTaskDescription = '';       // NEW
-  newTaskPriority: 'Low' | 'Medium' | 'High' = 'Low'; // NEW
-
-  myClasses: string = 'btn btn-primary active';
-
-  isPopupVisible = false;
-  popupTitle = '';
-  popupMessage = '';
-  newTaskCompleted: boolean = false;
-
-  // ----------------------------------------------------
-  // ✅ Add new task with title + description + priority
-  // ----------------------------------------------------
-  addTask() {
-  if (!this.newTaskTitle.trim()) return;
-
-  this.taskService.addTask(
-    this.newTaskTitle,
-    this.newTaskDescription,
-    this.newTaskPriority,
-    this.newTaskCompleted
-  );
-
-  
-
-  this.tasks = this.taskService.getAllTasks();
-
-  // Reset inputs
-  this.newTaskTitle = '';
-  this.newTaskDescription = '';
-  this.newTaskPriority = 'Low';
-  this.newTaskCompleted = false;
-
-  this.popup.show('Success', 'Task added successfully!');
-}
-
- toggleStatus(taskId: number) {
-    this.taskService.toggleTaskStatus(taskId);
-
-    // Refresh list (if service returns updated list)
-    this.tasks = this.taskService.getAllTasks();
-  }
-  // delete task
-
-  deleteTask(taskId: number) {
-  if (confirm('Are you sure you want to delete this task?')) {
-    this.taskService.deleteTask(taskId);
-    this.tasks = this.taskService.getAllTasks();
-    this.popup.show('Success', 'Task deleted successfully!');
-  }
-}
-
-
-  // Navigate to details page
-  goToDetails(id: number) {
-    this.router.navigate(['/tasks', id]);
-  }
-
-  fetchData() {
-    this.apiservice.getData().subscribe({
-      next: data => console.log('DATA FROM SERVICE ==>', data),
-      error: err => console.error('ERROR FROM SERVICE ==>', err)
-    });
-  }
-
-  showPopup() {
-    this.popupTitle = 'Info';
-    this.popupMessage = 'This is a custom popup';
-    this.isPopupVisible = true;
-  }
-
-  closePopup() {
-    this.isPopupVisible = false;
-  }
-
-  openPopup() {
-    this.dialog.open(PopupDialogComponent, {
-      width: '350px',
-      data: { title: 'Success', message: 'Your operation completed successfully!' }
-    });
-  }
-
-  showPopupGeneric() {
-    this.popup.show('Success', 'Task added successfully!');
-  }
-
-  postDemoData() {
-    const payload = { title: 'Demo from TaskList', body: 'This is a sample test', userId: 1 };
-    this.apiservice.createDemo(payload).subscribe({
-      next: () => this.popup.show('Success', 'Post request sent successfully!'),
-      error: () => this.popup.show('Error', 'Post request failed!')
-    });
-  }
-
   ngOnInit() {
-    this.tasks = this.taskService.getAllTasks();
+    this.taskService.getAllTasks()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: data => this.tasks = data,
+        error: () => this.popup.show('Error', 'Failed to load tasks'),
+      });
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  onTaskAdded(task: Task) {
+    this.tasks.push(task);
+  }
+
+  toggleStatus(task: Task) {
+    if (!task.id) return;
+    const newStatus = task.status === TASK_STATUSES.COMPLETED 
+      ? TASK_STATUSES.NOT_STARTED 
+      : TASK_STATUSES.COMPLETED;
+
+    this.taskService.updateTask(task.id, { status: newStatus })
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => task.status = newStatus,
+        error: () => this.popup.show('Error', 'Failed to update status'),
+      });
+  }
+
+  deleteTask(task: Task) {
+    if (!task.id || !confirm('Delete this task?')) return;
+
+    this.taskService.deleteTask(task.id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => this.tasks = this.tasks.filter(t => t.id !== task.id),
+        error: () => this.popup.show('Error', 'Failed to delete task'),
+      });
+  }
+
+  goToDetails(task: Task) {
+    if (task.id) {
+      this.router.navigate(['/tasks', task.id]);
+    }
+  }
+
+  get filteredTasks(): Task[] {
+    return this.tasks.filter(task => {
+      const matchTitle = !this.searchText || 
+        task.title.toLowerCase().includes(this.searchText.toLowerCase());
+      const matchPriority = !this.filterPriority || 
+        task.priority === this.filterPriority;
+      const matchStatus = !this.filterStatus || 
+        task.status === this.filterStatus;
+
+      return matchTitle && matchPriority && matchStatus;
+    });
+  }
+
+  goToAddTask() {
+    this.router.navigate(['/tasks/add']);
   }
 }

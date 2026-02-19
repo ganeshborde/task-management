@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { SHARED_IMPORTS } from '../../../shared/shared-imports';
+import { AuthService } from '../../../services/login/auth-service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login',
@@ -9,19 +11,21 @@ import { SHARED_IMPORTS } from '../../../shared/shared-imports';
   imports: [SHARED_IMPORTS]
 })
 export class LoginComponent {
-  username: string = '';
-  password: string = '';
-  errorMessage: string = '';
+   username = '';
+  password = '';
+  errorMessage = '';
 
-  constructor(private router: Router) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   loginUser() {
-    // Simple demo authentication
-    if (this.username === 'admin' && this.password === 'admin123') {
-      // Navigate directly to dashboard root
+    const success = this.authService.login(this.username, this.password);
+    if (success) {
       this.router.navigate(['/']);
     } else {
-      this.errorMessage = 'Invalid username or password';
+      this.errorMessage = 'Invalid credentials';
     }
   }
 }

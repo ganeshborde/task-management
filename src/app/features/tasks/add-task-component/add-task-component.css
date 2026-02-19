@@ -1,0 +1,80 @@
+/* CARD CONTAINER */
+.add-task-container {
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* TITLE (optional – use <h3>) */
+.add-task-container h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* LABELS */
+.add-task-container label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* INPUTS */
+.input-field,
+.textarea-field,
+.select-field {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  background-color: #fff;
+}
+
+/* TEXTAREA */
+.textarea-field {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* FOCUS */
+.input-field:focus,
+.textarea-field:focus,
+.select-field:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* BUTTON */
+.btn-add {
+  margin-top: 18px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* BUTTON HOVER */
+.btn-add:hover {
+  background-color: #1d4ed8;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .add-task-container {
+    margin: 16px;
+    padding: 16px;
+  }
+}

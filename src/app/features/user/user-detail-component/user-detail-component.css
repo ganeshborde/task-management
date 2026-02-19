@@ -1,0 +1,169 @@
+/* ========== Container ========== */
+.user-details-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  font-family: "Inter", "Poppins", sans-serif;
+  animation: fadeIn 0.5s ease;
+  border: 1px solid #eef1f5;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== Header ========== */
+h2, h3 {
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+h3 {
+  margin-top: 40px;
+  margin-bottom: 18px;
+  color: #2d3748;
+  font-size: 22px;
+}
+
+/* ========== Back Button ========== */
+.btn-secondary {
+  background: linear-gradient(145deg, #4b5563, #374151);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.btn-secondary:hover {
+  background: #1f2937;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.18);
+}
+
+/* ========== User Info Card ========== */
+.user-info-card {
+  background: linear-gradient(135deg, #ffffff, #f7f9fc);
+  padding: 25px 28px;
+  border-radius: 18px;
+  margin-bottom: 35px;
+  border: 1px solid #e1e6ef;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+}
+
+.user-info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.10);
+}
+
+.user-info-card p {
+  font-size: 17px;
+  color: #555;
+}
+
+/* ========== Role Badges ========== */
+.role-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  padding: 6px 16px;
+  border-radius: 50px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: 6px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3);
+  text-transform: uppercase;
+}
+
+/* ========== Table ========== */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.table thead {
+  background: none;
+}
+
+.table thead th {
+  background: #1f2937;
+  color: white;
+  padding: 16px;
+  border-radius: 10px 10px 0 0;
+  font-size: 15px;
+  text-align: left;
+}
+
+.table tbody tr {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  transition: 0.2s ease;
+}
+
+.table tbody tr:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+}
+
+.table td {
+  padding: 16px;
+  font-size: 15px;
+  color: #3a3a3a;
+  border-bottom: none;
+}
+
+/* Action Button */
+.table button {
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(59,130,246,0.35);
+}
+
+.table button:hover {
+  transform: translateY(-2px);
+  background: #1d4ed8;
+  box-shadow: 0 6px 14px rgba(59,130,246,0.45);
+}
+
+/* ========== Loading ========== */
+.loading {
+  font-size: 16px;
+  color: #718096;
+  font-style: italic;
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* ========== Empty State ========== */
+.empty-state {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 16px;
+  color: #a0aec0;
+}

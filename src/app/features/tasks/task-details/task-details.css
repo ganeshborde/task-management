@@ -1,47 +1,63 @@
-/* Task Details Styles */
+/* Container for task details */
 .details-box {
-  padding: 25px 30px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  background: #ffffff;
-  max-width: 500px;
+  max-width: 600px;
   margin: 20px auto;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  padding: 20px 25px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.details-box:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+/* Heading */
+.details-box h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 15px;
 }
 
+/* Paragraphs */
 .details-box p {
-  font-size: 15px;
-  margin: 10px 0;
-  line-height: 1.5;
+  font-size: 1rem;
+  color: #555;
+  margin: 8px 0;
+}
+
+/* Strong labels */
+.details-box strong {
   color: #333;
 }
 
-.details-box strong {
-  color: #1976d2;
+/* Tags styling */
+.details-box p strong + span,
+.details-box p strong + text {
+  color: #777;
 }
 
+/* Back button */
 .back-btn {
   display: inline-block;
-  margin-top: 25px;
-  padding: 10px 16px;
-  background: #1976d2;
-  border: none;
+  margin-top: 20px;
+  padding: 10px 18px;
+  background-color: #2196f3;
   color: #fff;
-  font-weight: 600;
-  border-radius: 6px;
-  cursor: pointer;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
 .back-btn:hover {
-  background: #1565c0;
-  transform: translateY(-1px);
+  background-color: #1976d2;
+}
+
+/* No task template */
+ng-template p {
+  text-align: center;
+  color: #999;
+  font-size: 1.1rem;
+  margin-top: 50px;
 }

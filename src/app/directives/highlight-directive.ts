@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, Input } from '@angular/core';
+import { Directive, ElementRef, HostBinding, HostListener, Input } from '@angular/core';
 
 @Directive({
   selector: '[appHighlightDirective]',
@@ -19,4 +19,8 @@ export class HighlightDirective {
   onMouseLeave() {
     this.el.nativeElement.style.backgroundColor = null;
   }
+   
+  @HostBinding('style.backgroundColor')
+  background = 'transparent';
+  
 }

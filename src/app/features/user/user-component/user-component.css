@@ -1,0 +1,176 @@
+/* Container */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Table header */
+.table thead tr {
+  background-color: #4CAF50; /* Green header */
+  color: white;
+  text-align: left;
+}
+
+.table thead th {
+  padding: 12px 15px;
+  font-size: 16px;
+}
+
+/* Table rows */
+.table tbody tr {
+  background-color: #f9f9f9;
+  transition: all 0.2s ease-in-out;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #e8f5e9; /* light green for even rows */
+}
+
+/* Hover effect */
+.table tbody tr:hover {
+  background-color: #d0e8d0;
+  transform: scale(1.01);
+}
+
+/* Table cells */
+.table tbody td {
+  padding: 12px 15px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* Roles badge */
+.table tbody td span {
+  background-color: #4CAF50;
+  color: white;
+  padding: 4px 8px;
+  margin-right: 5px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Button styling */
+.btn-primary {
+  background-color: #2196F3;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #1976D2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .table thead {
+    display: none;
+  }
+
+  .table, .table tbody, .table tr, .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .table tr {
+    margin-bottom: 15px;
+  }
+
+  .table td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 15px;
+    width: 45%;
+    text-align: left;
+    font-weight: bold;
+    color: #333;
+  }
+}
+
+/* Table Buttons Common Style */
+td .btn {
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  min-width: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Add User Button (Success) */
+td .btn-success {
+  background-color: #4caf50;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2);
+}
+
+td .btn-success:hover {
+  background-color: #43a047;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* Add Task Button (Warning) */
+td .btn-warning {
+  background-color: #ff9800;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(255, 152, 0, 0.2);
+}
+
+td .btn-warning:hover {
+  background-color: #fb8c00;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255, 152, 0, 0.3);
+}
+
+/* Margin between buttons */
+td .ms-2 {
+  margin-left: 8px;
+}
+
+/* Optional: Smooth icon + text alignment */
+td .btn::before {
+  content: "";
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* Optional: Responsive for small screens */
+@media (max-width: 576px) {
+  td .btn {
+    min-width: 80px;
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+}

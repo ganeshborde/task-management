@@ -1,11 +1,44 @@
-.layout {
-  height: 100vh;
+/* Sidebar links */
+mat-nav-list a.mat-list-item {
+  color: #e0e6ed;           /* light gray for normal state */
+  margin: 6px 10px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-size: 15px;
+  font-weight: 500;
 }
 
-mat-sidenav {
-  width: 230px;
+/* Hover effect for all links */
+mat-nav-list a.mat-list-item:hover {
+  background-color: rgba(76, 175, 80, 0.2); /* subtle green overlay */
+  color: #fff;                               /* white text */
 }
 
-.content {
-  padding: 20px;
+/* Active link */
+mat-nav-list a.active-link {
+  background-color: #4caf50; /* bright green */
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Icons */
+mat-nav-list a mat-icon {
+  margin-right: 12px;
+  color: #e0e6ed;            /* match text */
+  transition: color 0.2s ease;
+}
+
+/* Active link icon */
+mat-nav-list a.active-link mat-icon {
+  color: #fff;
+}
+
+/* Logout button distinct */
+mat-nav-list a.logout-btn {
+  color: #ffb74d;             /* light orange */
+}
+
+mat-nav-list a.logout-btn:hover {
+  background-color: rgba(255, 183, 77, 0.2);
+  color: #fff;
 }

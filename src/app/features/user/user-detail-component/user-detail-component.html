@@ -1,0 +1,43 @@
+<p>user-detail-component works!</p>
+<div class="user-details-container">
+  <button (click)="goBack()" class="btn btn-secondary">Back to Users</button>
+
+  <h2 *ngIf="!loadingUser">{{ user?.name }} - Details</h2>
+  <div *ngIf="loadingUser" class="loading">Loading user details...</div>
+
+  <div *ngIf="!loadingUser" class="user-info-card">
+    <p><strong>Email:</strong> {{ user?.email }}</p>
+    <p><strong>Roles:</strong>
+      <span *ngFor="let r of user?.roles" class="role-badge">{{ r.name }}</span>
+    </p>
+  </div>
+
+  <h3>User Tasks</h3>
+  <div *ngIf="!loadingTasks && tasks.length === 0" class="empty-state">
+    No tasks assigned or created.
+  </div>
+
+  <table class="table" *ngIf="!loadingTasks && tasks.length > 0">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Due Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of tasks">
+        <td>{{ t.title }}</td>
+        <td>{{ t.priority }}</td>
+        <td>{{ t.status }}</td>
+        <td>{{ t.dueDate | date:'shortDate' }}</td>
+        <td><button (click)="goToDetails(t)"> Task Details</button></td>
+
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loadingTasks && tasks.length === 0">
+    No tasks assigned or created.
+  </div>
+</div>
